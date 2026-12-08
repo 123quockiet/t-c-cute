@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Deep Night Sky & Center Glow -->
+  <div id="sky-bg" aria-hidden="true"></div>
+  <div id="tree-glow" aria-hidden="true"></div>
+
+  <!-- 3D Particle Tree & Butterflies Canvas -->
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Bottom Wavy Snow Ground -->
+  <div id="snow-ground" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Back snow hill -->
+      <path
+        d="M0,78 C180,38 360,92 560,64 C760,36 960,86 1180,58 C1310,42 1390,62 1440,56 L1440,160 L0,160 Z"
+        fill="rgba(226, 234, 246, 0.72)"
+      />
+      <!-- Front snow hill -->
+      <path
+        d="M0,92 C160,62 320,104 520,76 C710,50 880,98 1100,72 C1260,54 1360,80 1440,70 L1440,160 L0,160 Z"
+        fill="url(#snowGrad)"
+      />
+      <defs>
+        <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="65%" stop-color="#f1f5fb" />
+          <stop offset="100%" stop-color="#dce5f2" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Foreground Falling Snow Canvas (falls over everything like in the video) -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Screen 1: Password / PIN Modal -->
+  <main id="password-screen" class="screen-layer active" aria-label="Nhập mật khẩu">
+    <div id="password-card" class="password-card">
+      <h1 class="password-title">Nhập pass nha</h1>
+
+      <div id="pin-dots" class="pin-dots" aria-label="Trạng thái mật khẩu">
+        <span class="pin-dot" data-index="0"></span>
+        <span class="pin-dot" data-index="1"></span>
+        <span class="pin-dot" data-index="2"></span>
+        <span class="pin-dot" data-index="3"></span>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Bàn phím số">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+
+        <span class="key-spacer" aria-hidden="true"></span>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-clear" data-key="clear" aria-label="Xóa">✕</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Screen 2: Tree Prompt on Snow -->
+  <div id="tree-prompt" class="tree-prompt" aria-live="polite">
+    Chạm vào cây thông nhé 🎄
+  </div>
+
+  <!-- Screen 3: Greeting Card Modal -->
+  <div id="greeting-overlay" class="greeting-overlay" role="dialog" aria-modal="true" aria-labelledby="greeting-title">
+    <div id="greeting-card" class="greeting-card">
+      <h2 id="greeting-title" class="greeting-title">túc cutee hột mee</h2>
+      <div class="greeting-body">
+        <span id="typewriter-text"></span><span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true">|</span>
+      </div>
+      <div class="greeting-actions">
+        <button type="button" id="close-greeting-btn" class="close-btn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Bottom-Left Music Button -->
+  <button type="button" id="music-btn" class="music-btn" aria-pressed="false">
+    <span class="music-dot" aria-hidden="true"></span>
+    <span id="music-btn-label" class="music-label">Play Music</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
